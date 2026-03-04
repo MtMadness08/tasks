@@ -123,6 +123,7 @@ export function editOption(
     targetOptionIndex: number,
     newOption: string,
 ): Question[] {
+<<<<<<< HEAD
     return questions.map((q) => {
         if (q.id === targetId) {
             const newOptions = [...q.options];
@@ -135,4 +136,7 @@ export function editOption(
         }
         return q;
     });
+=======
+    return [];
+>>>>>>> upstream/task-state
 }
