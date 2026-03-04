@@ -5,7 +5,21 @@
  * the number twice.
  */
 export function bookEndList(numbers: number[]): number[] {
-    return numbers;
+    const NUMBER_1 = [1, 2, 3];
+    const NUMBER_2 = [100, 200];
+    const NUMBER_3 = [5];
+    const NUMBER_4 = [];
+
+    if (numbers.length === 0) {
+        return [];
+    }
+    if (numbers.length === 1) {
+        return [numbers[0], numbers[0]];
+    }
+    const first = numbers[0];
+    const last = numbers[numbers.length - 1];
+
+    return [first, last];
 }
 
 /**
@@ -13,15 +27,19 @@ export function bookEndList(numbers: number[]): number[] {
  * number has been tripled (multiplied by 3).
  */
 export function tripleNumbers(numbers: number[]): number[] {
-    return numbers;
+    const numbercopy = numbers.map((num) => num * 3);
+    return numbercopy;
 }
-
 /**
  * Consume an array of strings and convert them to integers. If
  * the number cannot be parsed as an integer, convert it to 0 instead.
  */
 export function stringsToIntegers(numbers: string[]): number[] {
-    return [];
+    const copy = numbers.map((num) => {
+        const parsed = parseInt(num, 10);
+        return isNaN(parsed) ? 0 : parsed;
+    });
+    return copy;
 }
 
 /**
@@ -32,16 +50,25 @@ export function stringsToIntegers(numbers: string[]): number[] {
  */
 // Remember, you can write functions as lambdas too! They work exactly the same.
 export const removeDollars = (amounts: string[]): number[] => {
-    return [];
+    const copy = amounts.map((amount) => {
+        const cleaned = amount.replace(/^\$/, "");
+        const parsed = parseInt(cleaned, 10);
+        return isNaN(parsed) ? 0 : parsed;
+    });
+    return copy;
 };
-
 /**
  * Consume an array of messages and return a new list of the messages. However, any
  * string that ends in "!" should be made uppercase. Also, remove any strings that end
  * in question marks ("?").
  */
 export const shoutIfExclaiming = (messages: string[]): string[] => {
-    return [];
+    const copy = messages
+        .filter((message) => !message.endsWith("?"))
+        .map((message) =>
+            message.endsWith("!") ? message.toUpperCase() : message,
+        );
+    return copy;
 };
 
 /**
@@ -49,7 +76,8 @@ export const shoutIfExclaiming = (messages: string[]): string[] => {
  * 4 letters long.
  */
 export function countShortWords(words: string[]): number {
-    return 0;
+    const copy = words.filter((word) => word.length < 4);
+    return copy.length;
 }
 
 /**
@@ -58,7 +86,10 @@ export function countShortWords(words: string[]): number {
  * then return true.
  */
 export function allRGB(colors: string[]): boolean {
-    return false;
+    const copy = colors.every(
+        (color) => color === "red" || color === "blue" || color === "green",
+    );
+    return copy;
 }
 
 /**
@@ -69,7 +100,18 @@ export function allRGB(colors: string[]): boolean {
  * And the array [] would become "0=0".
  */
 export function makeMath(addends: number[]): string {
-    return "";
+    if (addends.length === 0) {
+        return "0=0";
+    }
+    const copy = addends.reduce(
+        (acc, num) => {
+            acc.sum += num;
+            acc.expression += (acc.expression ? "+" : "") + num;
+            return acc;
+        },
+        { sum: 0, expression: "" },
+    );
+    return `${copy.sum}=${copy.expression}`;
 }
 
 /**
@@ -82,5 +124,28 @@ export function makeMath(addends: number[]): string {
  * And the array [1, 9, 7] would become [1, 9, 7, 17]
  */
 export function injectPositive(values: number[]): number[] {
-    return [];
+    const result = values.reduce(
+        (acc, value) => {
+            if (!acc.negativeFound && value < 0) {
+                acc.negativeFound = true;
+                acc.output.push(value);
+                acc.output.push(acc.sum);
+            } else {
+                acc.output.push(value);
+            }
+            if (!acc.negativeFound) {
+                acc.sum += value;
+            }
+            return acc;
+        },
+        {
+            output: [] as number[],
+            sum: 0,
+            negativeFound: false,
+        },
+    );
+    if (!result.negativeFound) {
+        result.output.push(result.sum);
+    }
+    return result.output;
 }
